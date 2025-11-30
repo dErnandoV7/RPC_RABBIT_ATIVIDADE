@@ -1,33 +1,13 @@
 import pika
 import json
-from services.rpc_soma import somar
-from services.rpc_media import media 
-from services.rpc_multi import multi
 
-connection = pika.BlockingConnection(pika.ConnectionParameters(host='localhost'))
-channel = connection.channel()
+def get_connection_and_channel(host='localhost'):
+    connection = pika.BlockingConnection(pika.ConnectionParameters(host=host))
+    channel = connection.channel()
+    return connection, channel
 
-channel.queue_declare(queue='services')
-
-def on_request(ch, method, props, body):
-    data = json.loads(body.decode())
-
-    metodo = data.get("metodo")
-    valores = data.get("valores")
-
-    print(f" [.] Metodo de servico: {metodo}")
-
-    if metodo == "soma":
-        result = somar(valores)
-    elif metodo == "media":
-        result = media(valores)
-    elif metodo == "multiplicar":
-        result = multi(valores)
-    else:
-        result = None
-
+def publish_response(ch, props, result):
     response_body = json.dumps({"resultado": result}).encode()
-
     ch.basic_publish(
         exchange='',
         routing_key=props.reply_to,
@@ -37,10 +17,5 @@ def on_request(ch, method, props, body):
         body=response_body
     )
 
+def ack_message(ch, method):
     ch.basic_ack(delivery_tag=method.delivery_tag)
-
-channel.basic_qos(prefetch_count=1)
-channel.basic_consume(queue='services', on_message_callback=on_request)
-
-print("[x] Awaiting RPC requests")
-channel.start_consuming()

@@ -32,15 +32,17 @@ Certifique-se de que o RabbitMQ está rodando localmente (porta padrão 5672).
 ### 3. Execute o servidor de serviços (worker)
 No Prompt de Comando, execute:
 ```cmd
-python venv\common\rpc_utils.py
+py -m services.rpc_soma
+py -m services.rpc_media
+py -m services.rpc_multi
 ```
-Você pode rodar múltiplas instâncias para balanceamento de carga.
+Você pode rodar múltiplas instâncias para balanceamento de carga, executando cada serviço em janelas separadas.
 
 
 ### 4. Execute o cliente
 Em outro Prompt de Comando, execute:
 ```cmd
-python venv\client\rpc_client.py
+py -m client.rpc_client
 ```
 
 ---

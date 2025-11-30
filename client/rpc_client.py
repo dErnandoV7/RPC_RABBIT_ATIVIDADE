@@ -43,9 +43,9 @@ class ServicesClient(object):
         if self.corr_id == props.correlation_id:
             self.response = json.loads(body.decode())
 
+
     def somar(self, valores):
         body = json.dumps({
-            "metodo": "soma",
             "valores": valores
         }).encode()
 
@@ -54,7 +54,7 @@ class ServicesClient(object):
 
         self.channel.basic_publish(
             exchange='',
-            routing_key='services',
+            routing_key='soma_queue',
             properties=pika.BasicProperties(
                 reply_to=self.callback_queue,
                 correlation_id=self.corr_id,
@@ -65,14 +65,14 @@ class ServicesClient(object):
         while self.response is None:
             self.connection.process_data_events(time_limit=None)
 
-        print(f"A soma dos valores é {self.response["resultado"]}")
+        print(f"A soma dos valores é {self.response['resultado']}")
 
         return self.response
+
 
 
     def media(self, valores):
         body = json.dumps({
-            "metodo": "media",
             "valores": valores
         }).encode()
 
@@ -81,7 +81,7 @@ class ServicesClient(object):
 
         self.channel.basic_publish(
             exchange='',
-            routing_key='services',
+            routing_key='media_queue',
             properties=pika.BasicProperties(
                 reply_to=self.callback_queue,
                 correlation_id=self.corr_id,
@@ -92,13 +92,13 @@ class ServicesClient(object):
         while self.response is None:
             self.connection.process_data_events(time_limit=None)
 
-        print(f"A média dos valores é {self.response["resultado"]}")
+        print(f"A média dos valores é {self.response['resultado']}")
 
         return self.response
     
+
     def multiplicar(self, valores):
         body = json.dumps({
-            "metodo": "multiplicar",
             "valores": valores
         }).encode()
 
@@ -107,7 +107,7 @@ class ServicesClient(object):
 
         self.channel.basic_publish(
             exchange='',
-            routing_key='services',
+            routing_key='multi_queue',
             properties=pika.BasicProperties(
                 reply_to=self.callback_queue,
                 correlation_id=self.corr_id,
@@ -118,7 +118,7 @@ class ServicesClient(object):
         while self.response is None:
             self.connection.process_data_events(time_limit=None)
 
-        print(f"O resultado da multiplicação dos valores é {self.response["resultado"]}")
+        print(f"O resultado da multiplicação dos valores é {self.response['resultado']}")
         
         return self.response
 
