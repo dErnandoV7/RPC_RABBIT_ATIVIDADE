@@ -91,15 +91,14 @@ Programa encerrado.
 
 ## Estrutura do Projeto
 ```
-venv/
-  client/
-    rpc_client.py
-  common/
-    rpc_utils.py
-  services/
-    rpc_soma.py
-    rpc_media.py
-    rpc_multi.py
+client/
+  rpc_client.py
+common/
+  rpc_utils.py
+services/
+  rpc_soma.py
+  rpc_media.py
+  rpc_multi.py
 ```
 
 ---
