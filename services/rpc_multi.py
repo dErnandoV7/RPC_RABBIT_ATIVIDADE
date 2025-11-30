@@ -1,11 +1,9 @@
 from math import prod
+from common.rpc_utils import get_connection_and_channel, publish_response, ack_message
+import json
 
 def multi(valores):
     return prod(valores)
-
-
-from common.rpc_utils import get_connection_and_channel, publish_response, ack_message
-import json
 
 def on_request(ch, method, props, body):
     data = json.loads(body.decode())

@@ -1,9 +1,8 @@
-def somar(valores):
-    return sum(valores)
-
-
 from common.rpc_utils import get_connection_and_channel, publish_response, ack_message
 import json
+
+def somar(valores):
+    return sum(valores)
 
 def on_request(ch, method, props, body):
     data = json.loads(body.decode())

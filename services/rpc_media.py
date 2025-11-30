@@ -1,14 +1,12 @@
 import math
+from common.rpc_utils import get_connection_and_channel, publish_response, ack_message
+import json
 
 def media(listaValores): 
     qntItems = len(listaValores)
     soma = math.fsum(listaValores)
 
     return soma / qntItems
-
-
-from common.rpc_utils import get_connection_and_channel, publish_response, ack_message
-import json
 
 def on_request(ch, method, props, body):
     data = json.loads(body.decode())
